@@ -1,0 +1,7 @@
+{
+  // Tampilkan panel "NPM SCRIPTS" di sidebar Explorer: script backend & frontend
+  // dikelompokkan per folder, klik ▶ untuk menjalankan.
+  "npm.enableScriptExplorer": true,
+  "npm.scriptExplorerAction": "run",
+  "npm.exclude": ["**/node_modules/**"]
+}

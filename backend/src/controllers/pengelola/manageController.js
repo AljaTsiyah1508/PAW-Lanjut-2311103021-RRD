@@ -511,12 +511,15 @@ exports.saveReply = async (req, res) => {
     const rv = await ownedReview(id, req.user.id);
     if (!rv) return res.status(404).json({ message: "Ulasan tidak ditemukan di destinasi Anda" });
 
-    const [r] = await db.query(
+    // Baru atau perubahan? Dicek eksplisit: affectedRows tidak bisa dipakai, karena mysql2
+    // memakai flag FOUND_ROWS sehingga upsert tanpa perubahan tetap bernilai 1.
+    const [old] = await db.query("SELECT 1 FROM review_replies WHERE review_id = ?", [id]);
+    const created = old.length === 0;
+    await db.query(
       `INSERT INTO review_replies (review_id, user_id, content) VALUES (?, ?, ?)
        ON DUPLICATE KEY UPDATE content = VALUES(content), user_id = VALUES(user_id)`,
       [id, req.user.id, content],
     );
-    const created = r.affectedRows === 1;
     if (created && rv.user_id !== req.user.id) {
       await notify(
         rv.user_id,

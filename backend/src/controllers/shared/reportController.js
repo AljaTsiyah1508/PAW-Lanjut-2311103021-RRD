@@ -33,8 +33,17 @@ exports.reportReview = async (req, res) => {
     if (rv.user_id === req.user.id)
       return res.status(400).json({ message: "Kamu tidak bisa melaporkan ulasanmu sendiri" });
 
+    // Cek laporan terbuka secara eksplisit: affectedRows tidak bisa dipakai, karena mysql2
+    // memakai flag FOUND_ROWS sehingga upsert tanpa perubahan tetap bernilai 1.
+    const [[existing]] = await db.query(
+      "SELECT status FROM review_reports WHERE review_id = ? AND reporter_id = ?",
+      [id, req.user.id],
+    );
+    if (existing && existing.status === "open")
+      return res.status(409).json({ message: "Kamu sudah melaporkan ulasan ini" });
+
     // Laporan ulang setelah sebelumnya diabaikan admin = dibuka kembali
-    const [result] = await db.query(
+    await db.query(
       `INSERT INTO review_reports (review_id, reporter_id, reason, note) VALUES (?, ?, ?, ?)
        ON DUPLICATE KEY UPDATE
          reason = IF(status = 'dismissed', VALUES(reason), reason),
@@ -42,9 +51,6 @@ exports.reportReview = async (req, res) => {
          status = 'open', handled_by = NULL, handled_at = NULL`,
       [id, req.user.id, reason, note],
     );
-    // affectedRows: 1 = baru, 2 = diperbarui, 0 = sudah ada & masih terbuka
-    if (result.affectedRows === 0)
-      return res.status(409).json({ message: "Kamu sudah melaporkan ulasan ini" });
     res.status(201).json({ message: "Laporan terkirim. Terima kasih, admin akan meninjaunya." });
   } catch (err) {
     res.status(500).json({ message: err.message });

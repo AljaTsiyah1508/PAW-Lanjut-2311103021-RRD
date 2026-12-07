@@ -1,0 +1,2389 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Nusantara Review API",
+  "dateExported": "2026-12-07T15:02:46.835Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "dfc69231-f590-4a0c-97c3-461e2fd34306",
+      "name": "00. Registrasi Akun Demo (cukup SEKALI)",
+      "containerId": "",
+      "created": "2026-12-07T15:02:46.835Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "a1745644-eb82-4494-9934-5154bdcd58e2",
+      "name": "01. Login (jalankan tiap mulai demo)",
+      "containerId": "",
+      "created": "2026-12-07T15:02:46.835Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "3aa1f24c-c6a6-4a45-83b0-feeb3c37f3d7",
+      "name": "02. Publik (tanpa login)",
+      "containerId": "",
+      "created": "2026-12-07T15:02:46.835Z",
+      "sortNum": 30000
+    },
+    {
+      "_id": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "03. Wisatawan",
+      "containerId": "",
+      "created": "2026-12-07T15:02:46.835Z",
+      "sortNum": 40000
+    },
+    {
+      "_id": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "04. Validasi & Keamanan (harus ditolak)",
+      "containerId": "",
+      "created": "2026-12-07T15:02:46.835Z",
+      "sortNum": 50000
+    },
+    {
+      "_id": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "05. Pengelola",
+      "containerId": "",
+      "created": "2026-12-07T15:02:46.835Z",
+      "sortNum": 60000
+    },
+    {
+      "_id": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "06. Admin",
+      "containerId": "",
+      "created": "2026-12-07T15:02:46.835Z",
+      "sortNum": 70000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "464648a6-8492-4b16-bab0-640cbd02cef5",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "dfc69231-f590-4a0c-97c3-461e2fd34306",
+      "name": "Register Wisatawan Demo",
+      "url": "{{baseUrl}}/api/auth/register",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.user.role",
+          "action": "equal",
+          "value": "wisatawan"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Wisatawan Demo\",\n  \"email\": \"demo.wisatawan@nusantara.test\",\n  \"password\": \"{{password}}\",\n  \"phone\": \"+6281234567890\"\n}",
+        "form": []
+      },
+      "docs": "201 saat pertama kali. Bila akun sudah ada → 409 (wajar, lanjut saja)."
+    },
+    {
+      "_id": "f10e0e13-8c83-403e-aea0-a690d75185f9",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "dfc69231-f590-4a0c-97c3-461e2fd34306",
+      "name": "Register Pengelola Demo",
+      "url": "{{baseUrl}}/api/auth/register",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.user.role",
+          "action": "equal",
+          "value": "pengelola"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Pengelola Demo\",\n  \"email\": \"demo.pengelola@nusantara.test\",\n  \"password\": \"{{password}}\",\n  \"role\": \"pengelola\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "da4d2eb4-18c0-42c4-b120-109045f2fcb0",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "dfc69231-f590-4a0c-97c3-461e2fd34306",
+      "name": "Register Calon Admin Demo",
+      "url": "{{baseUrl}}/api/auth/register",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Admin Demo\",\n  \"email\": \"demo.admin@nusantara.test\",\n  \"password\": \"{{password}}\"\n}",
+        "form": []
+      },
+      "docs": "Register publik selalu jadi wisatawan. Jadikan admin lewat MySQL:\nUPDATE rrd.users SET role = 'admin' WHERE email = 'demo.admin@nusantara.test';"
+    },
+    {
+      "_id": "401efd61-1ee9-4246-95f2-d07cda010c82",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a1745644-eb82-4494-9934-5154bdcd58e2",
+      "name": "Login Wisatawan (simpan token)",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.user.role",
+          "action": "equal",
+          "value": "wisatawan"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token_wisatawan}}"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.user.id",
+          "action": "setto",
+          "value": "{{wisatawanId}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"demo.wisatawan@nusantara.test\",\n  \"password\": \"{{password}}\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "6004a36a-9f5c-4afa-abd5-9621856fabca",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a1745644-eb82-4494-9934-5154bdcd58e2",
+      "name": "Login Pengelola (simpan token)",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.user.role",
+          "action": "equal",
+          "value": "pengelola"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token_pengelola}}"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.user.id",
+          "action": "setto",
+          "value": "{{pengelolaId}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"demo.pengelola@nusantara.test\",\n  \"password\": \"{{password}}\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "62021f0a-3ac9-4f10-9d16-c19c8973c0a4",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a1745644-eb82-4494-9934-5154bdcd58e2",
+      "name": "Login Admin (simpan token)",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.user.role",
+          "action": "equal",
+          "value": "admin"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token_admin}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"demo.admin@nusantara.test\",\n  \"password\": \"{{password}}\"\n}",
+        "form": []
+      },
+      "docs": "Gagal role 'wisatawan'? Jalankan dulu SQL UPDATE di request 'Register Calon Admin Demo', lalu login ulang."
+    },
+    {
+      "_id": "24348ffa-7f20-40d0-b13e-19450d7dede7",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "3aa1f24c-c6a6-4a45-83b0-feeb3c37f3d7",
+      "name": "Health Check",
+      "url": "{{baseUrl}}/api/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.status",
+          "action": "equal",
+          "value": "ok"
+        }
+      ]
+    },
+    {
+      "_id": "973ba501-b391-41cf-91b2-2287ca89730e",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "3aa1f24c-c6a6-4a45-83b0-feeb3c37f3d7",
+      "name": "Daftar Kategori",
+      "url": "{{baseUrl}}/api/categories",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.[0].id",
+          "action": "setto",
+          "value": "{{catId}}"
+        }
+      ]
+    },
+    {
+      "_id": "361bad7f-fce9-46eb-9b60-524b91c722d9",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "3aa1f24c-c6a6-4a45-83b0-feeb3c37f3d7",
+      "name": "Daftar Destinasi (halaman 1)",
+      "url": "{{baseUrl}}/api/destinations?page=1&limit=12&sort=popular",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "page",
+          "value": "1",
+          "isPath": false
+        },
+        {
+          "name": "limit",
+          "value": "12",
+          "isPath": false
+        },
+        {
+          "name": "sort",
+          "value": "popular",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.page",
+          "action": "equal",
+          "value": "1"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.items[0].id",
+          "action": "setto",
+          "value": "{{destId}}"
+        }
+      ]
+    },
+    {
+      "_id": "1de5db13-8787-4726-8332-8441e5f99d65",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "3aa1f24c-c6a6-4a45-83b0-feeb3c37f3d7",
+      "name": "Cari Destinasi: pantai, rating 4+",
+      "url": "{{baseUrl}}/api/destinations?q=pantai&min_rating=4&sort=rating",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "q",
+          "value": "pantai",
+          "isPath": false
+        },
+        {
+          "name": "min_rating",
+          "value": "4",
+          "isPath": false
+        },
+        {
+          "name": "sort",
+          "value": "rating",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "5ad15b3a-ab83-4a71-b992-4035642da8af",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "3aa1f24c-c6a6-4a45-83b0-feeb3c37f3d7",
+      "name": "Filter per Kategori",
+      "url": "{{baseUrl}}/api/destinations?category={{catId}}",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "category",
+          "value": "{{catId}}",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "650267ad-c9ae-47b2-b3f6-a4e3eec4ea56",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "3aa1f24c-c6a6-4a45-83b0-feeb3c37f3d7",
+      "name": "Detail Destinasi",
+      "url": "{{baseUrl}}/api/destinations/{{destId}}",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "b45698d1-814d-4375-897a-5bf77e076d3d",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "3aa1f24c-c6a6-4a45-83b0-feeb3c37f3d7",
+      "name": "Beranda",
+      "url": "{{baseUrl}}/api/home",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "c347badf-36ab-4406-aab2-657265722e1a",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "3aa1f24c-c6a6-4a45-83b0-feeb3c37f3d7",
+      "name": "Rekomendasi (tamu)",
+      "url": "{{baseUrl}}/api/recommendations",
+      "method": "GET",
+      "sortNum": 80000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.personalized",
+          "action": "equal",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "_id": "4a658378-316d-4b37-8d4f-9228c95d8bcb",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "3aa1f24c-c6a6-4a45-83b0-feeb3c37f3d7",
+      "name": "Halaman Rekomendasi",
+      "url": "{{baseUrl}}/api/recommendations/page",
+      "method": "GET",
+      "sortNum": 90000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "ff1eeda2-c62a-4f8b-834d-4852a71581e0",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "3aa1f24c-c6a6-4a45-83b0-feeb3c37f3d7",
+      "name": "Status Fitur Laporan",
+      "url": "{{baseUrl}}/api/reports/status",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "ad97ad76-adbc-42f4-baaf-add3a9124bd9",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Profil Saya (/me)",
+      "url": "{{baseUrl}}/api/auth/me",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.role",
+          "action": "equal",
+          "value": "wisatawan"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "f42c83c6-caf6-419c-bdf2-b65a69341c6b",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Beri Rating 5",
+      "url": "{{baseUrl}}/api/destinations/{{destId}}/rating",
+      "method": "PUT",
+      "sortNum": 20000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.score",
+          "action": "equal",
+          "value": "5"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"score\": 5\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "6585f29b-9f22-4aac-a3c9-aec5f61f4885",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Tulis / Ubah Ulasan",
+      "url": "{{baseUrl}}/api/destinations/{{destId}}/review",
+      "method": "PUT",
+      "sortNum": 30000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Ulasan tersimpan"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"Pengalaman seru\",\n  \"content\": \"Tempatnya bersih, pemandangan indah, akses jalan mudah.\",\n  \"visit_date\": \"2026-11-01\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "6eecb270-d280-42d5-bc82-df0a9156fd36",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Detail Destinasi (login, simpan reviewId)",
+      "url": "{{baseUrl}}/api/destinations/{{destId}}",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.myRating",
+          "action": "equal",
+          "value": "5"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.reviews[0].mine",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.reviews[0].id",
+          "action": "setto",
+          "value": "{{reviewId}}"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "d06f6757-0ddd-4077-a75f-d1bdaea406d2",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Simpan ke Favorit (toggle)",
+      "url": "{{baseUrl}}/api/destinations/{{destId}}/favorite",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "5fa2a4ca-d426-42a2-971a-67303679cbfb",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Wishlist Saya",
+      "url": "{{baseUrl}}/api/profile/wishlist",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "54c44595-e4ee-409d-a5dc-3d55effceb5b",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Ulasan Saya",
+      "url": "{{baseUrl}}/api/profile/reviews",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "962b7c88-ae1b-4278-a001-df46595e1c74",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Profil Lengkap",
+      "url": "{{baseUrl}}/api/profile",
+      "method": "GET",
+      "sortNum": 80000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "c5003be1-5b45-4b4a-8eaf-64efc2a3f118",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Ubah Profil",
+      "url": "{{baseUrl}}/api/profile",
+      "method": "PUT",
+      "sortNum": 90000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Wisatawan Demo\",\n  \"username\": \"wisatawan_demo\",\n  \"city\": \"Malang\",\n  \"bio\": \"Suka naik gunung dan ke pantai.\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "82973ecc-339b-4911-8fa1-eb0a6029abc7",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Profil Publik",
+      "url": "{{baseUrl}}/api/users/wisatawan_demo",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "eef77e7f-2a6a-4f30-92e1-e4da6d120713",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Rekomendasi (login)",
+      "url": "{{baseUrl}}/api/recommendations",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "0ae6a47a-b7f4-4cd6-8bfe-358b1c5681f3",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Saran Destinasi untuk Diulas",
+      "url": "{{baseUrl}}/api/review-suggestions",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "465a99df-2a2e-4233-ad79-67eb9776d528",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Tandai Ulasan Membantu (oleh pengelola)",
+      "url": "{{baseUrl}}/api/reviews/{{reviewId}}/helpful",
+      "method": "POST",
+      "sortNum": 130000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      }
+    },
+    {
+      "_id": "3b6aaca0-f0dc-46d0-98a1-ec58ffaa4d4d",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Laporkan Ulasan (oleh pengelola)",
+      "url": "{{baseUrl}}/api/reviews/{{reviewId}}/report",
+      "method": "POST",
+      "sortNum": 140000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"reason\": \"spam\",\n  \"note\": \"Contoh laporan untuk demo\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      },
+      "docs": "201 laporan baru. Bila sudah pernah dilaporkan dan masih terbuka → 409."
+    },
+    {
+      "_id": "9e6a2dfe-175b-40d6-8111-99e334b4677e",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Notifikasi",
+      "url": "{{baseUrl}}/api/notifications",
+      "method": "GET",
+      "sortNum": 150000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "a705360b-62ae-49dc-9c28-b0b2852e690e",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "489c3266-65fc-4bee-a822-0ef6b3cbbeac",
+      "name": "Tandai Semua Notifikasi Dibaca",
+      "url": "{{baseUrl}}/api/notifications/read-all",
+      "method": "PUT",
+      "sortNum": 160000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "9ce50bea-3d3b-447f-9854-c4c17eb7efbe",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "Login Password Salah → 401",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"demo.wisatawan@nusantara.test\",\n  \"password\": \"salah12345\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "916a7f7a-4557-42b8-b980-f172b445d59a",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "Register Password Pendek → 400",
+      "url": "{{baseUrl}}/api/auth/register",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Password minimal 8 karakter"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Coba\",\n  \"email\": \"coba@nusantara.test\",\n  \"password\": \"123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "9840bc0c-db56-4fbb-9884-af4ebc19c88a",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "Register Email Sudah Ada → 409",
+      "url": "{{baseUrl}}/api/auth/register",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Dobel\",\n  \"email\": \"demo.wisatawan@nusantara.test\",\n  \"password\": \"{{password}}\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "0ac61742-9f44-45f8-bd01-386c4dd27525",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "Tanpa Token → 401",
+      "url": "{{baseUrl}}/api/profile",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Token tidak ditemukan"
+        }
+      ]
+    },
+    {
+      "_id": "fd9554fc-e446-4f10-9795-b1c039927ce4",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "Token Palsu → 401",
+      "url": "{{baseUrl}}/api/auth/me",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "token.palsu.sekali"
+      }
+    },
+    {
+      "_id": "78984f24-4157-480d-9d9e-debc2400400a",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "Rating 6 → 400",
+      "url": "{{baseUrl}}/api/destinations/{{destId}}/rating",
+      "method": "PUT",
+      "sortNum": 60000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"score\": 6\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "7e27e528-ce2e-48bb-ade4-18bb6e17d2fe",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "Ulasan Terlalu Pendek → 400",
+      "url": "{{baseUrl}}/api/destinations/{{destId}}/review",
+      "method": "PUT",
+      "sortNum": 70000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Ulasan minimal 10 karakter"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"content\": \"jelek\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "bdd2028b-8ba0-45fe-899c-300e92c8b85a",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "Destinasi Tidak Ada → 404",
+      "url": "{{baseUrl}}/api/destinations/99999999",
+      "method": "GET",
+      "sortNum": 80000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        }
+      ]
+    },
+    {
+      "_id": "2babc90d-7254-49ad-a12a-385bf3d821cd",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "Laporkan Ulasan Sendiri → 400",
+      "url": "{{baseUrl}}/api/reviews/{{reviewId}}/report",
+      "method": "POST",
+      "sortNum": 90000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"reason\": \"spam\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "4243b6cc-3a0b-4bce-bfdf-052680897b25",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "Wisatawan Buka Panel Admin → 403",
+      "url": "{{baseUrl}}/api/admin/summary",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "a8862a8c-ffbe-4d19-8e35-bc8b9780edc5",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "Wisatawan Buka Portal Pengelola → 403",
+      "url": "{{baseUrl}}/api/manage/summary",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "8a57b59b-81d9-4788-bebc-6a038a63dba4",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "92ab8fe7-9ea8-4df6-84b5-4eaca65dc153",
+      "name": "Pencarian SQL Injection Aman",
+      "url": "{{baseUrl}}/api/destinations?q='%20OR%201%3D1%20--%20",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "q",
+          "value": "' OR 1=1 -- ",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.total",
+          "action": "equal",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "_id": "75bdd519-313e-454c-9557-c5c71eadcb42",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "Dashboard Pengelola",
+      "url": "{{baseUrl}}/api/manage/summary",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      }
+    },
+    {
+      "_id": "7f52a403-6d2d-4095-952c-4a0dc5d37b15",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "Tambah Destinasi (simpan myDestId)",
+      "url": "{{baseUrl}}/api/manage/destinations",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{myDestId}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Air Terjun Demo\",\n  \"location\": \"Malang, Jawa Timur\",\n  \"category_id\": \"{{catId}}\",\n  \"description\": \"Destinasi contoh untuk demo.\",\n  \"price\": 10000,\n  \"open_hours\": \"08.00 - 17.00\",\n  \"latitude\": -7.98,\n  \"longitude\": 112.63\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      }
+    },
+    {
+      "_id": "3666d713-cdc4-4b50-b2c5-182ba8c6c536",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "Tambah Destinasi Tanpa Kategori → 400",
+      "url": "{{baseUrl}}/api/manage/destinations",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Pilih kategori"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Tanpa Kategori\",\n  \"location\": \"Malang\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      }
+    },
+    {
+      "_id": "22852c38-ffe0-45a9-90c9-140c2b8c4d24",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "Destinasi Milik Saya",
+      "url": "{{baseUrl}}/api/manage/destinations",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      }
+    },
+    {
+      "_id": "1df54390-0be2-409a-a264-917a9266236e",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "Ubah Destinasi",
+      "url": "{{baseUrl}}/api/manage/destinations/{{myDestId}}",
+      "method": "PUT",
+      "sortNum": 50000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Air Terjun Demo (Diperbarui)\",\n  \"location\": \"Malang, Jawa Timur\",\n  \"category_id\": \"{{catId}}\",\n  \"price\": 15000\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      }
+    },
+    {
+      "_id": "2e36b7e5-0f44-45e3-ba48-ad4f17d08792",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "Ubah Destinasi Orang Lain → 403",
+      "url": "{{baseUrl}}/api/manage/destinations/{{destId}}",
+      "method": "PUT",
+      "sortNum": 60000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Coba Ambil\",\n  \"location\": \"Mana saja\",\n  \"category_id\": \"{{catId}}\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      }
+    },
+    {
+      "_id": "eaf17fc5-451f-4246-b356-18626f023846",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "[Wisatawan] Ulas Destinasi Pengelola",
+      "url": "{{baseUrl}}/api/destinations/{{myDestId}}/review",
+      "method": "PUT",
+      "sortNum": 70000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"content\": \"Airnya jernih, tapi jalan menuju lokasi agak licin.\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "b76fdbe5-a815-4636-8eab-9aef783c45c7",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "Ulasan di Destinasi Saya (simpan myReviewId)",
+      "url": "{{baseUrl}}/api/manage/reviews",
+      "method": "GET",
+      "sortNum": 80000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.items[0].id",
+          "action": "setto",
+          "value": "{{myReviewId}}"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      }
+    },
+    {
+      "_id": "899ebd22-459c-4c5d-8e72-dc0af0b8ffa6",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "Statistik Ulasan",
+      "url": "{{baseUrl}}/api/manage/reviews/stats",
+      "method": "GET",
+      "sortNum": 90000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      }
+    },
+    {
+      "_id": "bda70b2a-be47-4ab6-8208-3faa1ecac520",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "Tanggapi Ulasan",
+      "url": "{{baseUrl}}/api/manage/reviews/{{myReviewId}}/reply",
+      "method": "PUT",
+      "sortNum": 100000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"content\": \"Terima kasih, jalurnya akan segera kami perbaiki.\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      }
+    },
+    {
+      "_id": "506ddf6a-5e81-441d-9e13-b84a10a0e1b9",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "Hapus Tanggapan",
+      "url": "{{baseUrl}}/api/manage/reviews/{{myReviewId}}/reply",
+      "method": "DELETE",
+      "sortNum": 110000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      }
+    },
+    {
+      "_id": "0634761c-f173-4f7a-b3f1-5d694ebe7703",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "f624ebf8-b76c-4073-8045-2c67adc7d51f",
+      "name": "Hapus Destinasi Saya",
+      "url": "{{baseUrl}}/api/manage/destinations/{{myDestId}}",
+      "method": "DELETE",
+      "sortNum": 120000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_pengelola}}"
+      }
+    },
+    {
+      "_id": "7b19ba41-2ffb-4d61-9d5e-1735bd38d0bd",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Dashboard Admin",
+      "url": "{{baseUrl}}/api/admin/summary",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "3fe8c9cc-ecfb-42ff-96a1-b3bc133de8f4",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Statistik User",
+      "url": "{{baseUrl}}/api/admin/users/stats",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "b0c2ce23-039b-47cf-8202-4c8f07ade6a7",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Daftar User (role pengelola)",
+      "url": "{{baseUrl}}/api/admin/users?role=pengelola",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "role",
+          "value": "pengelola",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "706d5ca0-9718-4673-91b0-47ad99f713b2",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Tambah User (simpan newUserId)",
+      "url": "{{baseUrl}}/api/admin/users",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.user.id",
+          "action": "setto",
+          "value": "{{newUserId}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"User Demo Admin\",\n  \"email\": \"demo.user@nusantara.test\",\n  \"username\": \"user_demo\",\n  \"role\": \"wisatawan\",\n  \"password\": \"{{password}}\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "9c1a81ad-cfd0-4e83-822a-201a9f61b463",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Ubah Role User → pengelola",
+      "url": "{{baseUrl}}/api/admin/users/{{newUserId}}/role",
+      "method": "PATCH",
+      "sortNum": 50000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.user.role",
+          "action": "equal",
+          "value": "pengelola"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"role\": \"pengelola\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "bcbe05e9-aa74-4fc9-9bb0-4a258d18516b",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Hapus User",
+      "url": "{{baseUrl}}/api/admin/users/{{newUserId}}",
+      "method": "DELETE",
+      "sortNum": 60000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "899644dc-2749-4bd5-9eba-d281844accc3",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Tambah Kategori (simpan newCatId)",
+      "url": "{{baseUrl}}/api/admin/categories",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{newCatId}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Kategori Demo\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "32038022-3a0c-4abc-ad51-8253c878500c",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Ubah Nama Kategori",
+      "url": "{{baseUrl}}/api/admin/categories/{{newCatId}}",
+      "method": "PUT",
+      "sortNum": 80000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Kategori Demo 2\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "6be9c898-1dda-4253-b996-4f26f3db3f43",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Hapus Kategori Masih Dipakai → 409",
+      "url": "{{baseUrl}}/api/admin/categories/{{catId}}",
+      "method": "DELETE",
+      "sortNum": 90000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "0ceb4bae-4f30-47a3-87d5-09ef22846c57",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Hapus Kategori",
+      "url": "{{baseUrl}}/api/admin/categories/{{newCatId}}",
+      "method": "DELETE",
+      "sortNum": 100000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "bdf12be0-1216-4812-99bc-f66956ddc4f5",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Statistik Destinasi",
+      "url": "{{baseUrl}}/api/admin/destinations/stats",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "f9378d62-ce57-4c83-ade6-8128916b81da",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Daftar Destinasi Admin",
+      "url": "{{baseUrl}}/api/admin/destinations?q=pantai",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "q",
+          "value": "pantai",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "f6d7fe5a-0aa2-4962-9be6-d3b21e246d4c",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Tetapkan Pemilik Destinasi",
+      "url": "{{baseUrl}}/api/admin/destinations/{{destId}}/owner",
+      "method": "PATCH",
+      "sortNum": 130000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Pemilik ditetapkan"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"owner_id\": \"{{pengelolaId}}\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "0ae6b113-e339-4321-936d-f9806b003644",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Lepas Pemilik Destinasi",
+      "url": "{{baseUrl}}/api/admin/destinations/{{destId}}/owner",
+      "method": "PATCH",
+      "sortNum": 140000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Pemilik dilepas"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"owner_id\": null\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "0f06dc3d-0866-4da8-b012-324a6b60e3d2",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Statistik Ulasan",
+      "url": "{{baseUrl}}/api/admin/reviews/stats",
+      "method": "GET",
+      "sortNum": 150000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "0c67c1c5-7a40-4350-b92c-e25d536e91bf",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Jumlah Laporan Terbuka",
+      "url": "{{baseUrl}}/api/admin/reports/count",
+      "method": "GET",
+      "sortNum": 160000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "3bf88336-5e3b-4c22-b812-14596cb86f5a",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Ulasan yang Dilaporkan",
+      "url": "{{baseUrl}}/api/admin/reviews?tab=reported",
+      "method": "GET",
+      "sortNum": 170000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "tab",
+          "value": "reported",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      }
+    },
+    {
+      "_id": "15774f5d-ac31-4da3-87d0-4996dc8dd9f8",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Abaikan Laporan",
+      "url": "{{baseUrl}}/api/admin/reviews/{{reviewId}}/dismiss",
+      "method": "PATCH",
+      "sortNum": 180000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      },
+      "docs": "404 bila tidak ada laporan terbuka (jalankan 'Laporkan Ulasan' di folder 03 dulu)."
+    },
+    {
+      "_id": "1ad95ca7-8652-4e4c-93a2-21ea478dcf8d",
+      "colId": "9e02d2c5-eb66-4209-a4ac-8e48fc0c533e",
+      "containerId": "a05afbe6-6750-4548-84e4-1fd87d38cae5",
+      "name": "Hapus Ulasan (moderasi)",
+      "url": "{{baseUrl}}/api/admin/reviews/{{reviewId}}",
+      "method": "DELETE",
+      "sortNum": 190000,
+      "created": "2026-12-07T15:02:46.835Z",
+      "modified": "2026-12-07T15:02:46.835Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_admin}}"
+      },
+      "docs": "Menghapus ulasan wisatawan demo. Jalankan folder 03 lagi untuk membuatnya ulang."
+    }
+  ],
+  "ref": "7749a915-b9b0-468b-927c-a4a9b4db6c0b"
+}

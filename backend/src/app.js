@@ -33,7 +33,10 @@ app.use("/api/manage", require("./routes/pengelola/manageRoutes"));
 // admin
 app.use("/api/admin", require("./routes/admin/adminRoutes"));
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server jalan di http://localhost:${PORT}`));
+// Saat pengujian (NODE_ENV=test) server tidak dijalankan; supertest memakai app langsung
+if (process.env.NODE_ENV !== "test") {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => console.log(`Server jalan di http://localhost:${PORT}`));
+}
 
 module.exports = app; // dipakai Vercel

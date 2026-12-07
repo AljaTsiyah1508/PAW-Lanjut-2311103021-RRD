@@ -1,0 +1,4 @@
+{
+  // Playwright Test for VS Code: test frontend tampil di panel Testing (ikon tabung) dan bisa dijalankan per test
+  "recommendations": ["ms-playwright.playwright"]
+}

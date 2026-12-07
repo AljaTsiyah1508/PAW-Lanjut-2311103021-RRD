@@ -1,0 +1,65 @@
+{
+  "client": "Thunder Client",
+  "environmentName": "Nusantara Review (Lokal)",
+  "dateExported": "2026-12-07T15:02:46.835Z",
+  "version": "1.2",
+  "folder": "",
+  "variables": [
+    {
+      "name": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "name": "password",
+      "value": "DemoNusantara123!"
+    },
+    {
+      "name": "token_wisatawan",
+      "value": ""
+    },
+    {
+      "name": "token_pengelola",
+      "value": ""
+    },
+    {
+      "name": "token_admin",
+      "value": ""
+    },
+    {
+      "name": "wisatawanId",
+      "value": ""
+    },
+    {
+      "name": "pengelolaId",
+      "value": ""
+    },
+    {
+      "name": "catId",
+      "value": ""
+    },
+    {
+      "name": "destId",
+      "value": ""
+    },
+    {
+      "name": "reviewId",
+      "value": ""
+    },
+    {
+      "name": "myDestId",
+      "value": ""
+    },
+    {
+      "name": "myReviewId",
+      "value": ""
+    },
+    {
+      "name": "newUserId",
+      "value": ""
+    },
+    {
+      "name": "newCatId",
+      "value": ""
+    }
+  ]
+}

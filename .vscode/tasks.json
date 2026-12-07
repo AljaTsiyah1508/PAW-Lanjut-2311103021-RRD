@@ -1,0 +1,48 @@
+{
+  // Jalankan lewat: Ctrl+Shift+P → "Tasks: Run Task", atau Ctrl+Shift+B untuk "Test Semua".
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "BACKEND: Test (API + MySQL)",
+      "detail": "cd backend && npm test  (MySQL harus jalan, database uji rrd_test dibuat ulang)",
+      "type": "npm",
+      "script": "test",
+      "path": "backend",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "FRONTEND: Test E2E (Playwright)",
+      "detail": "cd frontend && npm run test:e2e  (backend tidak perlu jalan, API di-mock)",
+      "type": "npm",
+      "script": "test:e2e",
+      "path": "frontend",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "FRONTEND: Test E2E mode UI",
+      "detail": "cd frontend && npm run test:e2e:ui",
+      "type": "npm",
+      "script": "test:e2e:ui",
+      "path": "frontend",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "FRONTEND: Buka laporan test",
+      "detail": "cd frontend && npm run test:e2e:report",
+      "type": "npm",
+      "script": "test:e2e:report",
+      "path": "frontend",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test Semua (backend lalu frontend)",
+      "dependsOrder": "sequence",
+      "dependsOn": ["BACKEND: Test (API + MySQL)", "FRONTEND: Test E2E (Playwright)"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
