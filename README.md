@@ -104,6 +104,98 @@ Jalankan dari folder `backend`:
 
 Tambahkan `tes` di akhir untuk mencoba tanpa menyimpan, mis. `node src/scripts/enrichDestinations.js 20 tes`.
 
+## Pengujian
+
+Proyek ini punya dua jenis pengujian: **otomatis** (backend & frontend) dan **manual** (demo API lewat Thunder Client).
+
+| Jenis | Lokasi | Perintah | Butuh |
+|---|---|---|---|
+| Backend (otomatis) | `backend/tests/` | `cd backend` lalu `npm test` | MySQL berjalan + `backend/.env` |
+| Frontend (otomatis) | `frontend/tests/e2e/` | `cd frontend` lalu `npm run test:e2e` | Tidak butuh backend/MySQL |
+| Demo API (manual) | `backend/thunder/` | Thunder Client di VS Code | Backend berjalan (`npm run dev`) |
+
+### Backend: integrasi API
+
+Memakai `node:test` + `supertest` dan memanggil MySQL sungguhan, mencakup auth, endpoint publik,
+alur wisatawan (rating, ulasan, favorit, laporan, notifikasi), profil, portal pengelola, dan panel admin.
+
+```bash
+cd backend
+npm test
+```
+
+- Setiap kali dijalankan, database uji **`rrd_test`** dibuat ulang dari `sql/database.sql`.
+  Database utama `rrd` **tidak disentuh**.
+- Koneksi diambil dari `backend/.env`. Bila MySQL untuk pengujian berbeda, timpa dengan
+  `TEST_DB_HOST`, `TEST_DB_PORT`, `TEST_DB_USER`, `TEST_DB_PASSWORD`, `TEST_DB_NAME`.
+- `npm run test:db` hanya menyiapkan ulang database uji tanpa menjalankan test.
+
+### Frontend: end-to-end (Playwright)
+
+Menjalankan aplikasi di browser Chromium sungguhan: login & registrasi, hak akses per role, beranda,
+jelajah (cari/filter), dan detail destinasi. Respons API di-mock (`frontend/tests/e2e/mock-api.js`),
+jadi backend dan MySQL tidak perlu berjalan. Server Vite dinyalakan otomatis.
+
+```bash
+cd frontend
+npm install
+npx playwright install chromium   # sekali saja, mengunduh browser
+npm run test:e2e                  # jalankan semua test
+npm run test:e2e:ui               # mode interaktif
+npm run test:e2e:report           # buka laporan HTML hasil run terakhir
+```
+
+### Menjalankan test dari VS Code
+
+- **Sidebar Explorer → NPM SCRIPTS**: `backend/package.json` → `test`, atau `frontend/package.json` → `test:e2e`, klik ▶.
+- **Ctrl+Shift+P → Tasks: Run Task**: pilih `BACKEND: Test (API + MySQL)`, `FRONTEND: Test E2E (Playwright)`,
+  atau `Test Semua` (juga lewat `Ctrl+Shift+B`).
+- **Panel Testing (ikon tabung)**: dengan ekstensi *Playwright Test for VS Code*, test frontend bisa dijalankan satu per satu.
+
+### Demo manual API dengan Thunder Client
+
+Koleksi siap pakai berisi 75 request dalam 7 folder, masing-masing dengan tab **Tests** yang memeriksa status code dan isi respons.
+
+> Request ini memakai backend yang sedang berjalan dan database utama `rrd`, jadi datanya benar-benar berubah.
+> Semua akun demo memakai email `demo.*@nusantara.test`. Jangan buat akun demo di database online/production,
+> karena password demo tercantum di repositori.
+
+**1. Impor (sekali saja)**
+
+1. Pasang ekstensi **Thunder Client** di VS Code, lalu buka (ikon petir).
+2. Tab **Collections** → menu `≡` → **Import** → pilih `backend/thunder/thunder-collection_Nusantara-Review-API.json`.
+3. Tab **Env** → menu `≡` → **Import** → pilih `backend/thunder/thunder-environment_Nusantara-Review-Lokal.json`.
+4. Klik kanan environment **Nusantara Review (Lokal)** → **Set Active**.
+
+**2. Siapkan akun demo (sekali saja)**
+
+1. Jalankan backend: `cd backend` lalu `npm run dev`.
+2. Jalankan folder **00. Registrasi Akun Demo** (klik kanan folder → **Run All**).
+3. Jadikan akun admin lewat MySQL:
+
+   ```sql
+   UPDATE rrd.users SET role = 'admin' WHERE email = 'demo.admin@nusantara.test';
+   ```
+
+Password semua akun demo ada di variabel environment `password`.
+
+**3. Jalankan demo**
+
+Jalankan folder **01. Login** lebih dulu (token tiap role tersimpan otomatis ke environment), lalu folder berikutnya berurutan:
+
+| Folder | Isi |
+|---|---|
+| 00. Registrasi Akun Demo | Daftar wisatawan, pengelola, dan calon admin (sekali saja; berikutnya 409) |
+| 01. Login | Login 3 role, simpan token & id |
+| 02. Publik | Health, kategori, cari/filter destinasi, detail, beranda, rekomendasi |
+| 03. Wisatawan | Rating, ulasan, favorit, profil, "membantu", laporan, notifikasi |
+| 04. Validasi & Keamanan | Request yang harus ditolak: 400, 401, 403, 404, 409, uji SQL injection |
+| 05. Pengelola | Tambah/ubah/hapus destinasi milik sendiri, tanggapi ulasan |
+| 06. Admin | Kelola user, kategori, pemilik destinasi, moderasi laporan & ulasan |
+
+Data yang dibuat di folder 05 dan 06 (destinasi, user, dan kategori demo) dihapus lagi di akhir folder yang sama.
+Panduan lengkap ada di [`backend/thunder/README.md`](backend/thunder/README.md).
+
 ## Struktur folder
 
 ```
@@ -115,12 +207,16 @@ backend/
     services/     logika bersama (destinasi, galeri, laporan, tanggapan, peta)
     middleware/   auth, role, upload foto
     scripts/      impor & perawatan data
+  tests/          pengujian otomatis API (node:test + supertest)
+  thunder/        koleksi Thunder Client untuk demo manual API
   uploads/        foto unggahan (dibuat otomatis, tidak ikut Git)
 frontend/
   src/
     pages/        admin/ pengelola/ wisatawan/ auth/
     components/   common/ wisatawan/
     layouts/  routes/  styles/  utils/
+  tests/e2e/      pengujian end-to-end Playwright
+.vscode/          task & panel untuk menjalankan test dari VS Code
 ```
 
 Endpoint API: `/api/*` (publik & wisatawan), `/api/manage/*` (pengelola), `/api/admin/*` (admin).
